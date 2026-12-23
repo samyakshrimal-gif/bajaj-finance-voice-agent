@@ -8,6 +8,7 @@ An AI agent that calls borrowers about their EMI, in English and Hindi. It check
 |---|---|
 | Live call link | https://emi-reminder-voice-demo.vercel.app |
 | Demo recording | https://emi-voice-agent-deck.vercel.app/demo-call.m4a (61 s, cut from a 93 s call: pauses shortened, two repeated details removed) |
+| Submission folder | [One-pager, prompt, tool JSON, test log](submission) |
 | Eval set | https://emi-voice-agent-evals.vercel.app |
 | Repository | https://github.com/samyakshrimal-gif/bajaj-finance-voice-agent |
 | Bolna Agent ID | `eb7349bb-f5e3-48a1-9f33-0ef771ddfae7` |
