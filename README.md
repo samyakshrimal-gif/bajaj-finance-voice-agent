@@ -97,13 +97,13 @@ Results: [test log](tests/test_log.md)
 ## Speed, cost, risk, pilot
 
 - **Latency:** [report](docs/latency_report.md)
-- **Cost:** about ₹17.85 per answered call including human help, against ₹33.57 for a person. List prices plus marked estimates: [cost analysis](docs/cost_analysis.md)
+- **Cost:** about ₹20.68 per answered call including human help, against ₹33.80 for a person. List prices plus marked estimates: [cost analysis](docs/cost_analysis.md)
 - **Privacy:** Bolna shows India routing for this agent; other providers are not confirmed: [privacy and risks](docs/privacy_and_risks.md)
 - **Pilot:** four weeks, stopped by any safety failure: [pilot plan](docs/pilot_plan.md)
 
 ## Set up
 
-[Setup guide](docs/setup_guide.md), then the [submission checklist](docs/submission_checklist.md). Deck: [outline](pitch/presentation_outline.md)
+[Setup guide](docs/setup_guide.md), then the [submission checklist](docs/submission_checklist.md). Deck: [10 slides](https://claude.ai/artifact/B3oGi79bGpjyYjNLP5juBv) (opens once its owner shares it), [outline](pitch/presentation_outline.md)
 
 ```bash
 npm test

@@ -6,15 +6,15 @@ Built by `npm run cost` from [cost_assumptions.json](cost_assumptions.json). The
 
 | Per answered call | Cost |
 |---|---:|
-| Speech-to-text + LLM + text-to-speech (Bolna bundles these three) | ₹6.50 |
-| Phone line | ₹0.93 |
-| Bolna platform fee | ₹3.71 |
-| **AI agent, 2 minutes** | **₹11.14** |
-| AI agent, including the 20% of calls a person must finish | **₹17.85** |
-| Human caller | **₹33.57** |
-| **Saving per answered call** | **₹15.72 (47%)** |
+| Speech-to-text + LLM + text-to-speech (Bolna bundles these three) | ₹8.12 |
+| Phone line | ₹1.16 |
+| Bolna platform fee | ₹4.64 |
+| **AI agent, 2.5 minutes** | **₹13.92** |
+| AI agent, including the 20% of calls a person must finish | **₹20.68** |
+| Human caller | **₹33.80** |
+| **Saving per answered call** | **₹13.12 (39%)** |
 
-At 1,00,000 answered calls a month the net saving is **₹15,21,725 a month**. Setup is paid back in 0.2 months. The agent covers its own monthly running cost from **3,182 answered calls a month**.
+At 1,00,000 answered calls a month the net saving is **₹12,61,829 a month**. Setup is paid back in 0.2 months. The agent covers its own monthly running cost from **3,812 answered calls a month**.
 
 ## Method
 
@@ -27,10 +27,10 @@ At 1,00,000 answered calls a month the net saving is **₹15,21,725 a month**. S
 
 | Case | AI blended | Human | Saving per call | Net a month |
 |---|---:|---:|---:|---:|
-| Base case | ₹17.85 | ₹33.57 | ₹15.72 | ₹15,21,725 |
+| Base case | ₹20.68 | ₹33.80 | ₹13.12 | ₹12,61,829 |
 | Calls last 3 minutes | ₹23.51 | ₹34.03 | ₹10.52 | ₹10,01,933 |
-| 40% need a person | ₹24.57 | ₹33.57 | ₹9.00 | ₹8,50,334 |
-| Human callers reach 80% of people | ₹15.40 | ₹21.33 | ₹5.92 | ₹5,42,484 |
+| 40% need a person | ₹27.44 | ₹33.80 | ₹6.36 | ₹5,85,797 |
+| Human callers reach 80% of people | ₹18.24 | ₹21.56 | ₹3.33 | ₹2,82,588 |
 | All three together | ₹25.42 | ₹21.79 | ₹-3.63 | ₹-4,13,171 |
 
 The saving depends on short calls and few transfers. If all three cases above happen together, the AI agent costs more than a person. That is why the pilot measures call length and transfer rate.
@@ -44,7 +44,7 @@ The saving depends on short calls and few transfers. If all three cases above ha
 | ai_usd_per_min_phone | 0.005 | Bolna docs, calls in India on Bolna numbers | sourced |
 | ai_usd_per_min_platform | 0.02 | Bolna docs | sourced |
 | pulse_seconds | 30 | Bolna docs, example pulse | sourced |
-| call_seconds | 120 | Replace with the average from Call History | estimate |
+| call_seconds | 124 | Average of our 2 recorded phone calls, 137 s and 111 s (Bolna Call History) | measured, 2 calls |
 | transfer_rate | 0.2 | Share of calls that still need a person | estimate |
 | salary_inr_month | 23937 | Jooble, collection executive, India (from a search result; page could not be opened to confirm) | sourced |
 | overhead_multiplier | 1.5 | PF, seat, supervisor, software, attrition | estimate |
@@ -57,4 +57,4 @@ The saving depends on short calls and few transfers. If all three cases above ha
 
 Sources: [Bolna call pricing](https://www.bolna.ai/docs/pricing/call-pricing) · [Jooble salary](https://in.jooble.org/salary/collection-executive) · [Outsource Accelerator, calls per shift](https://www.outsourceaccelerator.com/glossary/collections-agent/)
 
-After live calls, set `call_seconds` to the real average, compare with `cost_breakdown` in Call History, and run `npm run cost` again.
+`call_seconds` is the average of only two calls. Update it as more calls are made, then run `npm run cost` again.

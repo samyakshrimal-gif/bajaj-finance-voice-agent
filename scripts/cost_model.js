@@ -76,6 +76,6 @@ ${Object.entries(A).map(([k, x]) => `| ${k} | ${x.value} | ${x.source} | ${x.typ
 
 Sources: [Bolna call pricing](https://www.bolna.ai/docs/pricing/call-pricing) · [Jooble salary](https://in.jooble.org/salary/collection-executive) · [Outsource Accelerator, calls per shift](https://www.outsourceaccelerator.com/glossary/collections-agent/)
 
-After live calls, set \`call_seconds\` to the real average, compare with \`cost_breakdown\` in Call History, and run \`npm run cost\` again.
+\`call_seconds\` is the average of only two calls. Update it as more calls are made, then run \`npm run cost\` again.
 `);
 console.log(`AI ${r(m.ai)}, blended ${r(m.blended)}, human ${r(m.human)}, saving ${r(m.saving)}`);

@@ -4,7 +4,7 @@
   "ai_usd_per_min_phone": { "value": 0.005, "source": "Bolna docs, calls in India on Bolna numbers", "type": "sourced" },
   "ai_usd_per_min_platform": { "value": 0.02, "source": "Bolna docs", "type": "sourced" },
   "pulse_seconds": { "value": 30, "source": "Bolna docs, example pulse", "type": "sourced" },
-  "call_seconds": { "value": 120, "source": "Replace with the average from Call History", "type": "estimate" },
+  "call_seconds": { "value": 124, "source": "Average of our 2 recorded phone calls, 137 s and 111 s (Bolna Call History)", "type": "measured, 2 calls" },
   "transfer_rate": { "value": 0.2, "source": "Share of calls that still need a person", "type": "estimate" },
   "salary_inr_month": { "value": 23937, "source": "Jooble, collection executive, India (from a search result; page could not be opened to confirm)", "type": "sourced" },
   "overhead_multiplier": { "value": 1.5, "source": "PF, seat, supervisor, software, attrition", "type": "estimate" },

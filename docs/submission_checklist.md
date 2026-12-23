@@ -27,7 +27,8 @@ Status on 23 December 2026. A box is ticked only when there is proof.
 - [x] Median and worst latency measured, 2 calls
 - [ ] Real average call length put in the cost model
 - [ ] 60-second recording of one full call
-- [ ] Slides made from `pitch/presentation_outline.md`, view access on
+- [x] [10 slides](https://claude.ai/artifact/B3oGi79bGpjyYjNLP5juBv) made in the order the brief asks for
+- [ ] Deck: add section on slide 1 and recording link on slide 4, then turn view access on
 - [ ] Repository or Drive folder opens for the grader
 
 **Submission sheet, by you**
