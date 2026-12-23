@@ -103,7 +103,7 @@ Results: [test log](tests/test_log.md)
 
 ## Set up
 
-[Setup guide](docs/setup_guide.md), then the [submission checklist](docs/submission_checklist.md). Deck: [10 slides](https://claude.ai/artifact/B3oGi79bGpjyYjNLP5juBv) (opens once its owner shares it), [outline](pitch/presentation_outline.md)
+[Setup guide](docs/setup_guide.md), then the [submission checklist](docs/submission_checklist.md). Deck: [10 slides](https://emi-voice-agent-deck.vercel.app), [outline](pitch/presentation_outline.md)
 
 ```bash
 npm test

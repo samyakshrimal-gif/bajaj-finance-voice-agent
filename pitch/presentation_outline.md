@@ -1,6 +1,6 @@
 # Pitch deck: 10 slides
 
-For the head of customer support. Order follows the assignment. Finished deck: https://claude.ai/artifact/B3oGi79bGpjyYjNLP5juBv
+For the head of customer support. Order follows the assignment. Finished deck: https://emi-voice-agent-deck.vercel.app
 
 **1. EMI reminders that listen**
 Bajaj Finance · outbound EMI reminder voice agent · [your name, section] · Mesa School case study, mock data, not affiliated.
