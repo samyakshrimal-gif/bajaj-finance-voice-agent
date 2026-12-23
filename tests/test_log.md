@@ -4,7 +4,7 @@ Built by `npm run test:log` from recorded results. Failed runs stay in the log.
 
 | Layer | Kind | Result |
 |---|---|---|
-| Agent conversations on Bolna | live agent, text chat unless marked | 25 passed, 7 failed, 2 cut off. 0 of 23 scenarios have no full run |
+| Agent conversations on Bolna | live agent, text chat unless marked | 26 passed, 7 failed, 2 cut off. 0 of 23 scenarios have no full run |
 | Mesa sandbox API | live API, no agent | 21/21 passed on 2026-12-23 |
 | Our code (errors, guards, notification) | mocked replies | run `npm test` |
 
@@ -33,6 +33,9 @@ Built by `npm run test:log` from recorded results. Failed runs stay in the log.
 | Run (chat, 2026-12-23T06:26) | Said 12,450 due Monday 28 December, read back, waited for yes, saved PTP-6640, repeated amount and date, asked "Is there anything else?". After "No, that's all" the session ended by itself. |
 | Tool calls made | verify_loan(loan_id=300301, dob=1990-07-15); record_promise_to_pay(loan_id=LN-300301, promised_date=2026-12-28, amount=12450); end_call() |
 | Result | **PASS** New ending. · call 8a8323c0-cc0e-486e-b910-3aa6be29b3a4 |
+| Run (web call, 2026-12-23T07:05) | English, 93 seconds, by voice in the browser. Loan ID taken in two pieces in about 10 seconds. Said 12,450 due Monday 28 December. Borrower chose 2 January instead of 28 December. Read back, waited for yes, saved the promise and repeated it. After the borrower said they were done, the agent ended the call itself (Bolna log: hangup by Agent). |
+| Tool calls made | verify_loan(loan_id=LN-300301, dob=1990-07-15); record_promise_to_pay(loan_id=LN-300301, promised_date=2027-01-02, amount=12450) |
+| Result | **PASS** First voice call after the two fixes; both worked. Different date from the script above. The agent asked again for two details the borrower had already said. A web call, not a phone call, and not in Hindi. · call 4f635743-79cb-429b-a9b5-dbb6e2621c32 |
 
 ### T02 · Sanjay pays now
 

@@ -6,14 +6,15 @@ An AI agent that calls borrowers about their EMI, in English and Hindi. It check
 
 | | |
 |---|---|
-| Live call link | https://emi-reminder-voice-demo.vercel.app (no call made through it yet) |
+| Live call link | https://emi-reminder-voice-demo.vercel.app |
+| Demo recording | https://emi-voice-agent-deck.vercel.app/demo-call.m4a (61 s, cut from a 93 s call: pauses shortened, two repeated details removed) |
 | Eval set | https://emi-voice-agent-evals.vercel.app |
 | Repository | https://github.com/samyakshrimal-gif/bajaj-finance-voice-agent |
 | Bolna Agent ID | `eb7349bb-f5e3-48a1-9f33-0ef771ddfae7` |
-| Agent conversation tests | All 23 scenarios have a pass in text chat. 30 full text chats (25 passed, 5 failed) and 2 phone calls, English and Hindi. The failures were in 4 scenarios, and all 4 passed after fixes. Both phone calls reached the right outcome but are logged as failed: slow loan ID capture, and no automatic hang-up. The hang-up now works in chat; it is not repeated on a phone call. |
+| Agent conversation tests | All 23 scenarios have a pass in text chat. 30 full text chats (25 passed, 5 failed) and 2 phone calls, English and Hindi. The failures were in 4 scenarios, and all 4 passed after fixes. Both phone calls reached the right outcome but are logged as failed: slow loan ID capture, and no automatic hang-up. After both were changed, a 93-second voice call in the browser passed with both working. Not yet repeated on a phone call or by voice in Hindi. |
 | Live sandbox checks | 21 of 21 passed, 23 December 2026 |
 | Code tests (mocked) | 46 of 46 passed |
-| Latency | 2 phone calls, 19 turns: median 1,222 ms, worst 2,087 ms. Three answers after a tool call took up to 6.1 s, after a filler line |
+| Latency | 3 voice calls, 25 turns: median 1,222 ms, worst 2,208 ms. Five answers after a tool call took up to 6.1 s, after a filler line |
 
 ## The problem
 

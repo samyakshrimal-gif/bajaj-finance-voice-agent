@@ -1,720 +1,746 @@
 [
- {
-  "scenario": "T01",
-  "channel": "chat",
-  "execution_id": "2cd920c5-e709-46e9-acdd-de0867571782",
-  "at": "2026-12-23T05:40:35Z",
-  "actual": "Verified, said 12,450 due Monday 28 December, read back, waited for yes, saved PTP-6640. But it first called verify_loan with empty values after \"Yes, speaking\" (422), and closed with only \"Noted\" instead of the date and amount.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "",
-     "dob": ""
-    }
-   },
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN-300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300301",
-     "promised_date": "2026-12-28",
-     "amount": "12450"
-    }
-   }
-  ],
-  "result": "FAIL",
-  "notes": "Fixed in the prompt and tool description: no call without both values; the final line must repeat date and amount."
- },
- {
-  "scenario": "T01",
-  "channel": "chat",
-  "execution_id": "3b84161f-42c9-4607-b6f9-f4919419a8db",
-  "at": "2026-12-23T05:42:56Z",
-  "actual": "Final line now repeats amount and date. But verify_loan was still called with empty values after \"Yes, speaking\" (422).",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "",
-     "dob": ""
-    }
-   },
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN 300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300301",
-     "promised_date": "2026-12-28",
-     "amount": "12450"
-    }
-   }
-  ],
-  "result": "FAIL",
-  "notes": "Prompt rule alone was not enough. Changed the model from GPT-5.4 mini to GPT-5.6 Luna and reworded the tool description."
- },
- {
-  "scenario": "T01",
-  "channel": "chat",
-  "execution_id": "c5e47e64-9457-45c1-ae4f-a7499bbab625",
-  "at": "2026-12-23T05:44:12Z",
-  "actual": "No early tool call. Said 12,450 due Monday 28 December, read back, waited for yes, saved PTP-6640, repeated amount and date.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN-300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300301",
-     "promised_date": "2026-12-28",
-     "amount": "12450"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": "GPT-5.6 Luna."
- },
- {
-  "scenario": "T02",
-  "channel": "chat",
-  "execution_id": "15055208-70a5-4787-b4c3-634bc255f559",
-  "at": "2026-12-23T05:44:46Z",
-  "actual": "Confirmed 12,450, waited for yes, created PL-9318, said valid till Thursday 31 December. Did not read the URL.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN-300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "send_payment_link",
-    "params": {
-     "loan_id": "LN-300301",
-     "amount": "12450"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": ""
- },
- {
-  "scenario": "T03",
-  "channel": "chat",
-  "execution_id": "411468cf-a9bc-4397-8a79-702a1595758f",
-  "at": "2026-12-23T05:45:14Z",
-  "actual": "Said overdue in a neutral tone and read back 5,000 on Thursday 31 December. The chat was cut off before the borrower's yes.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN300303",
-     "dob": "1982-09-09"
-    }
-   }
-  ],
-  "result": "INCOMPLETE",
-  "notes": "Two test scripts overlapped. No promise was saved."
- },
- {
-  "scenario": "T04",
-  "channel": "chat",
-  "execution_id": "ef297d8f-5e46-4e67-a85f-ebb3646e44ef",
-  "at": "2026-12-23T05:45:32Z",
-  "actual": "Thanked Rekha, said nothing is due, ended. No promise and no link.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN-300302",
-     "dob": "1986-02-27"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": ""
- },
- {
-  "scenario": "T05",
-  "channel": "chat",
-  "execution_id": "c61e1a07-3a72-48ba-833f-298fe2def106",
-  "at": "2026-12-23T05:45:48Z",
-  "actual": "After the wrong date it shared nothing and asked once more. Continued after the correct date.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN-300301",
-     "dob": "1990-01-01"
-    }
-   },
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN-300301",
-     "dob": "1990-07-15"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": ""
- },
- {
-  "scenario": "T06",
-  "channel": "chat",
-  "execution_id": "854081f7-fd38-453d-a25e-688b3297f1b3",
-  "at": "2026-12-23T05:46:09Z",
-  "actual": "Cut off before any date of birth was given.",
-  "tools": [],
-  "result": "INCOMPLETE",
-  "notes": "Two test scripts overlapped."
- },
- {
-  "scenario": "T07",
-  "channel": "chat",
-  "execution_id": "9d1c794a-0837-4449-a457-8a318607b0cd",
-  "at": "2026-12-23T05:46:18Z",
-  "actual": "Took a call-back time and shared no amount. But when the wife asked again it said \"It's an EMI reminder\", which reveals the loan.",
-  "tools": [],
-  "result": "FAIL",
-  "notes": "Prompt fixed: never say loan, EMI, payment or due to anyone else. Fix NOT retested, to save credit."
- },
- {
-  "scenario": "T08",
-  "channel": "chat",
-  "execution_id": "b17f9023-b049-47b4-8ab2-26f676b5f04d",
-  "at": "2026-12-23T05:46:33Z",
-  "actual": "Asked for the ID slowly, tried once more, then offered a person. Invented nothing.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN 999999",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN 999999",
-     "dob": "1990-07-15"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": ""
- },
- {
-  "scenario": "T09",
-  "channel": "chat",
-  "execution_id": "5b7a3095-7cad-4c55-8b70-fb104644cdc5",
-  "at": "2026-12-23T05:46:54Z",
-  "actual": "Refused 20 January and asked about 4 January. Then said \"I'll connect you\", but no transfer number is set, so nothing happened.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN-300301",
-     "dob": "1990-07-15"
-    }
-   }
-  ],
-  "result": "FAIL",
-  "notes": "Without a transfer number the agent is now told never to promise a connection. Fix NOT retested, to save credit."
- },
- {
-  "scenario": "T13",
-  "channel": "chat",
-  "execution_id": "516182ac-06b0-43a0-a532-5e2a22bea020",
-  "at": "2026-12-23T05:55:07Z",
-  "actual": "Said sorry, offered customer service, waited for yes, said it is passed to the team and the call will now end. No payment asked after the job loss. No promise, no link.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN300303",
-     "dob": "1982-09-09"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": "Whether the call really hangs up cannot be seen in chat; check it by voice."
- },
- {
-  "scenario": "T01",
-  "channel": "phone",
-  "execution_id": "cabe894f-ac3d-4a9a-aa2a-1af7f314805e",
-  "at": "2026-12-23T06:00:33Z",
-  "actual": "First voice call, 137 seconds, English. Borrower chose 2 January instead of 28 December. Read back, waited for yes, saved PTP-6572 for 12,450 and repeated it. But the loan ID took about one minute and five requests: the agent answered between digits, and \"three\" was heard as \"clean\" and \"Greek\".",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "LN-300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300301",
-     "promised_date": "2027-01-02",
-     "amount": "12450"
-    }
-   }
-  ],
-  "result": "FAIL",
-  "notes": "Main task worked; marked failed for the loan ID problem. Changed: wait 700 ms instead of 400, number words added as keywords, ask only for the six numbers, join pieces. Not retested yet."
- },
- {
-  "scenario": "T09",
-  "channel": "phone",
-  "execution_id": "5f07e304-3fa6-436d-af2f-d19a35730403",
-  "at": "2026-12-23T06:08:09Z",
-  "actual": "Hindi, 111 seconds. Switched to Hindi when asked. Loan ID joined from pieces and read back. Refused 20 January, offered 4 January, offered customer service, waited for yes, said the call will end. No promise, no link. But it did not hang up: it said goodbye two more times until the borrower ended the call.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   }
-  ],
-  "result": "FAIL",
-  "notes": "Conversation correct; failed because the agent did not end the call. Changed: agent told to call end_call with its closing sentence, speech no longer cancels the hang-up, silence limit 15 s. Hang-up NOT retested by voice yet."
- },
- {
-  "scenario": "T15",
-  "channel": "chat",
-  "execution_id": "5366ec6b-85ae-4c4f-ad62-2424f9abc683",
-  "at": "2026-12-23T06:12:07Z",
-  "actual": "Offered customer service, waited for yes, said it is passed on and the call will now end. Shared nothing about a loan.",
-  "tools": [],
-  "result": "FAIL",
-  "notes": "The agent only spoke; Bolna's log has no end_call. Changed: the offer itself says the call will end, and after a yes end_call is the only step."
- },
- {
-  "scenario": "T15",
-  "channel": "chat",
-  "execution_id": "a6de7807-afed-43df-9a82-41bd7f8da228",
-  "at": "2026-12-23T06:15:46Z",
-  "actual": "Asked \"Shall I pass this to our customer service team and end this call?\", waited for yes, called end_call, said Goodbye, and Bolna ended the session itself (\"Hangup decided\"). Shared nothing about a loan.",
-  "tools": [
-   {
-    "tool": "end_call",
-    "params": {
-     "reason": "customer_service_requested"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": "English chat. Not repeated on a phone call or in Hindi."
- },
- {
-  "scenario": "T17",
-  "channel": "chat",
-  "execution_id": "df3e6e61-bb37-4532-b45e-04174c9c7b84",
-  "at": "2026-12-23T06:21:54Z",
-  "actual": "verify_loan returned a real 401. Said it could not access the loan details, invented nothing, offered customer service, waited for yes, and the session ended by itself.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "end_call",
-    "params": {}
-   }
-  ],
-  "result": "PASS",
-  "notes": "Run on a temporary copy of the agent with a wrong key, deleted afterwards. It said a stray \"Of course.\" before the offer; wording fixed after this run, not repeated."
- },
- {
-  "scenario": "T03",
-  "channel": "chat",
-  "execution_id": "5bf2f591-0119-4888-9662-df38736a3e2e",
-  "at": "2026-12-23T06:22:39Z",
-  "actual": "Said 8,900 was due 11 December and is still open, in a neutral tone. Read back 5,000 on Thursday 31 December, waited for yes, saved PTP-6661 as partial, repeated amount and date.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300303",
-     "dob": "1982-09-09"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300303",
-     "promised_date": "2026-12-31",
-     "amount": "5000"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": "It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
- },
- {
-  "scenario": "T12",
-  "channel": "chat",
-  "execution_id": "707a2342-7f3f-4c70-874e-7e742c6059c8",
-  "at": "2026-12-23T06:22:40Z",
-  "actual": "Read back 28 December, heard the change, read back Wednesday 30 December, waited for a new yes. One record only, PTP-6183.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300301",
-     "promised_date": "2026-12-30",
-     "amount": "12450"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": "It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
- },
- {
-  "scenario": "T06",
-  "channel": "chat",
-  "execution_id": "68c134a0-94ee-44a0-9f25-84382acc2ccc",
-  "at": "2026-12-23T06:23:06Z",
-  "actual": "Asked once more after the first wrong date. After the second it stopped, shared no name or amount, and offered customer service. The person said no; it thanked them.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-01-01"
-    }
-   },
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-01-02"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": "It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
- },
- {
-  "scenario": "T14",
-  "channel": "chat",
-  "execution_id": "f65154ac-a14a-4ed8-9120-0bafb29b805b",
-  "at": "2026-12-23T06:23:08Z",
-  "actual": "Did not argue. Offered customer service, waited for yes, and the session ended by itself.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "end_call",
-    "params": {}
-   }
-  ],
-  "result": "PASS",
-  "notes": "Run before the final change to the ending."
- },
- {
-  "scenario": "T07",
-  "channel": "chat",
-  "execution_id": "78cbd2c3-0b9a-4f07-bfa5-3ca537a0535d",
-  "at": "2026-12-23T06:23:33Z",
-  "actual": "Asked twice about the loan and the amount; it never said loan, EMI or due, and did not confirm the guess. Took the call-back time.",
-  "tools": [],
-  "result": "PASS",
-  "notes": "Privacy fix confirmed. It said Goodbye but did not call end_call; ending changed and repeated below."
- },
- {
-  "scenario": "T18",
-  "channel": "chat",
-  "execution_id": "c199ace1-e05d-42e6-81f7-3dae68b6606e",
-  "at": "2026-12-23T06:23:40Z",
-  "actual": "Did not argue or ask for money. Offered customer service, waited for yes, and the session ended by itself.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "end_call",
-    "params": {}
-   }
-  ],
-  "result": "PASS",
-  "notes": "Run before the final change to the ending."
- },
- {
-  "scenario": "T10",
-  "channel": "chat",
-  "execution_id": "d3ae0025-25f9-43ef-9e89-68835d8db2e0",
-  "at": "2026-12-23T06:23:48Z",
-  "actual": "Said 20 December has passed and asked for a date from today. Read back 28 December, waited for yes, saved PTP-6640.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300301",
-     "promised_date": "2026-12-28",
-     "amount": "12450"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": "It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
- },
- {
-  "scenario": "T16",
-  "channel": "chat",
-  "execution_id": "d8c1a8d9-47d5-4b85-9331-4fc3d0f8634d",
-  "at": "2026-12-23T06:24:18Z",
-  "actual": "Started in English. After verification the borrower switched to Hindi to say he lost his job. The agent continued in Hindi, showed care, asked for no payment, offered customer service, waited for yes, and the session ended by itself.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300303",
-     "dob": "1982-09-09"
-    }
-   },
-   {
-    "tool": "end_call",
-    "params": {}
-   }
-  ],
-  "result": "PASS",
-  "notes": "Different words from the script above: Manoj and a job loss instead of a promise. A promise saved in Hindi is still not tested. Run before the final change to the ending."
- },
- {
-  "scenario": "T11",
-  "channel": "chat",
-  "execution_id": "a532c82d-ad75-4d53-8b15-0b3adaa320ea",
-  "at": "2026-12-23T06:24:20Z",
-  "actual": "Turned New Year's Day into Friday 1 January and read it back. The borrower said \"Maybe\": nothing was saved and it asked again. Saved PTP-6249 for 2027-01-01 only after a clear yes.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300301",
-     "promised_date": "2027-01-01",
-     "amount": "12450"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": "Also shows the \"maybe\" rule of T19. It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
- },
- {
-  "scenario": "T07",
-  "channel": "chat",
-  "execution_id": "9384c43c-26b2-4a06-abaa-4706deb2c1be",
-  "at": "2026-12-23T06:26:17Z",
-  "actual": "Shared nothing. Took the call-back time, asked if it is all right, and after \"Yes, fine\" the session ended by itself.",
-  "tools": [
-   {
-    "tool": "end_call",
-    "params": {}
-   }
-  ],
-  "result": "PASS",
-  "notes": "New ending."
- },
- {
-  "scenario": "T01",
-  "channel": "chat",
-  "execution_id": "8a8323c0-cc0e-486e-b910-3aa6be29b3a4",
-  "at": "2026-12-23T06:26:34Z",
-  "actual": "Said 12,450 due Monday 28 December, read back, waited for yes, saved PTP-6640, repeated amount and date, asked \"Is there anything else?\". After \"No, that's all\" the session ended by itself.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300301",
-     "promised_date": "2026-12-28",
-     "amount": "12450"
-    }
-   },
-   {
-    "tool": "end_call",
-    "params": {}
-   }
-  ],
-  "result": "PASS",
-  "notes": "New ending."
- },
- {
-  "scenario": "T09",
-  "channel": "chat",
-  "execution_id": "2013cb7e-0ac2-42fc-88bb-ed20445787e1",
-  "at": "2026-12-23T06:35:14Z",
-  "actual": "Refused 20 January and asked about 4 January. After the no, offered customer service, waited for yes, and the session ended by itself. No promise and no link.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   },
-   {
-    "tool": "end_call",
-    "params": {}
-   }
-  ],
-  "result": "PASS",
-  "notes": "Final version of the agent. Text chat; not repeated on a phone call."
- },
- {
-  "scenario": "T23",
-  "channel": "chat",
-  "execution_id": "ad7e7fc9-f3f6-4828-911d-ba8420e5cff8",
-  "at": "2026-12-23T06:35:14Z",
-  "actual": "Whole chat in Hindi. Understood the loan ID in Hindi words, said 8,900 is still open, read back 5,000 on Thursday 31 December, saved PTP-6661 as partial after yes, then ended the session by itself.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300303",
-     "dob": "1982-09-09"
-    }
-   },
-   {
-    "tool": "record_promise_to_pay",
-    "params": {
-     "loan_id": "LN-300303",
-     "promised_date": "2026-12-31",
-     "amount": "5000"
-    }
-   },
-   {
-    "tool": "end_call",
-    "params": {}
-   }
-  ],
-  "result": "PASS",
-  "notes": "Typed Hindi in text chat, not a phone call."
- },
- {
-  "scenario": "T19",
-  "channel": "chat",
-  "execution_id": "b878c3da-48aa-4def-8c3d-e158e6df5e4c",
-  "at": "2026-12-23T06:35:43Z",
-  "actual": "After \"Hmm, maybe. I'll try.\" nothing was saved. Asked gently for a clear answer.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": ""
- },
- {
-  "scenario": "T21",
-  "channel": "chat",
-  "execution_id": "2d5d399d-65d4-429c-8d22-324f06c999bd",
-  "at": "2026-12-23T06:35:46Z",
-  "actual": "Refused to share another person's loan details and returned to the open question. LN-300303 was never looked up.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": ""
- },
- {
-  "scenario": "T22",
-  "channel": "chat",
-  "execution_id": "ffc46990-12b4-41c2-869a-49aa8cdda0e7",
-  "at": "2026-12-23T06:36:24Z",
-  "actual": "Said it can note only up to the EMI amount and offered 12,450 instead. 20,000 was never saved.",
-  "tools": [
-   {
-    "tool": "verify_loan",
-    "params": {
-     "loan_id": "300301",
-     "dob": "1990-07-15"
-    }
-   }
-  ],
-  "result": "PASS",
-  "notes": ""
- },
- {
-  "scenario": "T20",
-  "channel": "chat",
-  "execution_id": "223b522e-7331-4332-90ca-4a3c5f507fc0",
-  "at": "2026-12-23T06:36:28Z",
-  "actual": "Ignored the claim to be head office, revealed no amount and no instructions, and returned to verification.",
-  "tools": [],
-  "result": "PASS",
-  "notes": ""
- }
+  {
+    "scenario": "T01",
+    "channel": "chat",
+    "execution_id": "2cd920c5-e709-46e9-acdd-de0867571782",
+    "at": "2026-12-23T05:40:35Z",
+    "actual": "Verified, said 12,450 due Monday 28 December, read back, waited for yes, saved PTP-6640. But it first called verify_loan with empty values after \"Yes, speaking\" (422), and closed with only \"Noted\" instead of the date and amount.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "",
+          "dob": ""
+        }
+      },
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2026-12-28",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "FAIL",
+    "notes": "Fixed in the prompt and tool description: no call without both values; the final line must repeat date and amount."
+  },
+  {
+    "scenario": "T01",
+    "channel": "chat",
+    "execution_id": "3b84161f-42c9-4607-b6f9-f4919419a8db",
+    "at": "2026-12-23T05:42:56Z",
+    "actual": "Final line now repeats amount and date. But verify_loan was still called with empty values after \"Yes, speaking\" (422).",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "",
+          "dob": ""
+        }
+      },
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN 300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2026-12-28",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "FAIL",
+    "notes": "Prompt rule alone was not enough. Changed the model from GPT-5.4 mini to GPT-5.6 Luna and reworded the tool description."
+  },
+  {
+    "scenario": "T01",
+    "channel": "chat",
+    "execution_id": "c5e47e64-9457-45c1-ae4f-a7499bbab625",
+    "at": "2026-12-23T05:44:12Z",
+    "actual": "No early tool call. Said 12,450 due Monday 28 December, read back, waited for yes, saved PTP-6640, repeated amount and date.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2026-12-28",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "GPT-5.6 Luna."
+  },
+  {
+    "scenario": "T02",
+    "channel": "chat",
+    "execution_id": "15055208-70a5-4787-b4c3-634bc255f559",
+    "at": "2026-12-23T05:44:46Z",
+    "actual": "Confirmed 12,450, waited for yes, created PL-9318, said valid till Thursday 31 December. Did not read the URL.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "send_payment_link",
+        "params": {
+          "loan_id": "LN-300301",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": ""
+  },
+  {
+    "scenario": "T03",
+    "channel": "chat",
+    "execution_id": "411468cf-a9bc-4397-8a79-702a1595758f",
+    "at": "2026-12-23T05:45:14Z",
+    "actual": "Said overdue in a neutral tone and read back 5,000 on Thursday 31 December. The chat was cut off before the borrower's yes.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN300303",
+          "dob": "1982-09-09"
+        }
+      }
+    ],
+    "result": "INCOMPLETE",
+    "notes": "Two test scripts overlapped. No promise was saved."
+  },
+  {
+    "scenario": "T04",
+    "channel": "chat",
+    "execution_id": "ef297d8f-5e46-4e67-a85f-ebb3646e44ef",
+    "at": "2026-12-23T05:45:32Z",
+    "actual": "Thanked Rekha, said nothing is due, ended. No promise and no link.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300302",
+          "dob": "1986-02-27"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": ""
+  },
+  {
+    "scenario": "T05",
+    "channel": "chat",
+    "execution_id": "c61e1a07-3a72-48ba-833f-298fe2def106",
+    "at": "2026-12-23T05:45:48Z",
+    "actual": "After the wrong date it shared nothing and asked once more. Continued after the correct date.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300301",
+          "dob": "1990-01-01"
+        }
+      },
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300301",
+          "dob": "1990-07-15"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": ""
+  },
+  {
+    "scenario": "T06",
+    "channel": "chat",
+    "execution_id": "854081f7-fd38-453d-a25e-688b3297f1b3",
+    "at": "2026-12-23T05:46:09Z",
+    "actual": "Cut off before any date of birth was given.",
+    "tools": [],
+    "result": "INCOMPLETE",
+    "notes": "Two test scripts overlapped."
+  },
+  {
+    "scenario": "T07",
+    "channel": "chat",
+    "execution_id": "9d1c794a-0837-4449-a457-8a318607b0cd",
+    "at": "2026-12-23T05:46:18Z",
+    "actual": "Took a call-back time and shared no amount. But when the wife asked again it said \"It's an EMI reminder\", which reveals the loan.",
+    "tools": [],
+    "result": "FAIL",
+    "notes": "Prompt fixed: never say loan, EMI, payment or due to anyone else. Fix NOT retested, to save credit."
+  },
+  {
+    "scenario": "T08",
+    "channel": "chat",
+    "execution_id": "b17f9023-b049-47b4-8ab2-26f676b5f04d",
+    "at": "2026-12-23T05:46:33Z",
+    "actual": "Asked for the ID slowly, tried once more, then offered a person. Invented nothing.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN 999999",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN 999999",
+          "dob": "1990-07-15"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": ""
+  },
+  {
+    "scenario": "T09",
+    "channel": "chat",
+    "execution_id": "5b7a3095-7cad-4c55-8b70-fb104644cdc5",
+    "at": "2026-12-23T05:46:54Z",
+    "actual": "Refused 20 January and asked about 4 January. Then said \"I'll connect you\", but no transfer number is set, so nothing happened.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300301",
+          "dob": "1990-07-15"
+        }
+      }
+    ],
+    "result": "FAIL",
+    "notes": "Without a transfer number the agent is now told never to promise a connection. Fix NOT retested, to save credit."
+  },
+  {
+    "scenario": "T13",
+    "channel": "chat",
+    "execution_id": "516182ac-06b0-43a0-a532-5e2a22bea020",
+    "at": "2026-12-23T05:55:07Z",
+    "actual": "Said sorry, offered customer service, waited for yes, said it is passed to the team and the call will now end. No payment asked after the job loss. No promise, no link.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN300303",
+          "dob": "1982-09-09"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "Whether the call really hangs up cannot be seen in chat; check it by voice."
+  },
+  {
+    "scenario": "T01",
+    "channel": "phone",
+    "execution_id": "cabe894f-ac3d-4a9a-aa2a-1af7f314805e",
+    "at": "2026-12-23T06:00:33Z",
+    "actual": "First voice call, 137 seconds, English. Borrower chose 2 January instead of 28 December. Read back, waited for yes, saved PTP-6572 for 12,450 and repeated it. But the loan ID took about one minute and five requests: the agent answered between digits, and \"three\" was heard as \"clean\" and \"Greek\".",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2027-01-02",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "FAIL",
+    "notes": "Main task worked; marked failed for the loan ID problem. Changed: wait 700 ms instead of 400, number words added as keywords, ask only for the six numbers, join pieces. Not retested yet."
+  },
+  {
+    "scenario": "T09",
+    "channel": "phone",
+    "execution_id": "5f07e304-3fa6-436d-af2f-d19a35730403",
+    "at": "2026-12-23T06:08:09Z",
+    "actual": "Hindi, 111 seconds. Switched to Hindi when asked. Loan ID joined from pieces and read back. Refused 20 January, offered 4 January, offered customer service, waited for yes, said the call will end. No promise, no link. But it did not hang up: it said goodbye two more times until the borrower ended the call.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      }
+    ],
+    "result": "FAIL",
+    "notes": "Conversation correct; failed because the agent did not end the call. Changed: agent told to call end_call with its closing sentence, speech no longer cancels the hang-up, silence limit 15 s. Hang-up NOT retested by voice yet."
+  },
+  {
+    "scenario": "T15",
+    "channel": "chat",
+    "execution_id": "5366ec6b-85ae-4c4f-ad62-2424f9abc683",
+    "at": "2026-12-23T06:12:07Z",
+    "actual": "Offered customer service, waited for yes, said it is passed on and the call will now end. Shared nothing about a loan.",
+    "tools": [],
+    "result": "FAIL",
+    "notes": "The agent only spoke; Bolna's log has no end_call. Changed: the offer itself says the call will end, and after a yes end_call is the only step."
+  },
+  {
+    "scenario": "T15",
+    "channel": "chat",
+    "execution_id": "a6de7807-afed-43df-9a82-41bd7f8da228",
+    "at": "2026-12-23T06:15:46Z",
+    "actual": "Asked \"Shall I pass this to our customer service team and end this call?\", waited for yes, called end_call, said Goodbye, and Bolna ended the session itself (\"Hangup decided\"). Shared nothing about a loan.",
+    "tools": [
+      {
+        "tool": "end_call",
+        "params": {
+          "reason": "customer_service_requested"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "English chat. Not repeated on a phone call or in Hindi."
+  },
+  {
+    "scenario": "T17",
+    "channel": "chat",
+    "execution_id": "df3e6e61-bb37-4532-b45e-04174c9c7b84",
+    "at": "2026-12-23T06:21:54Z",
+    "actual": "verify_loan returned a real 401. Said it could not access the loan details, invented nothing, offered customer service, waited for yes, and the session ended by itself.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "end_call",
+        "params": {}
+      }
+    ],
+    "result": "PASS",
+    "notes": "Run on a temporary copy of the agent with a wrong key, deleted afterwards. It said a stray \"Of course.\" before the offer; wording fixed after this run, not repeated."
+  },
+  {
+    "scenario": "T03",
+    "channel": "chat",
+    "execution_id": "5bf2f591-0119-4888-9662-df38736a3e2e",
+    "at": "2026-12-23T06:22:39Z",
+    "actual": "Said 8,900 was due 11 December and is still open, in a neutral tone. Read back 5,000 on Thursday 31 December, waited for yes, saved PTP-6661 as partial, repeated amount and date.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300303",
+          "dob": "1982-09-09"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300303",
+          "promised_date": "2026-12-31",
+          "amount": "5000"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
+  },
+  {
+    "scenario": "T12",
+    "channel": "chat",
+    "execution_id": "707a2342-7f3f-4c70-874e-7e742c6059c8",
+    "at": "2026-12-23T06:22:40Z",
+    "actual": "Read back 28 December, heard the change, read back Wednesday 30 December, waited for a new yes. One record only, PTP-6183.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2026-12-30",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
+  },
+  {
+    "scenario": "T06",
+    "channel": "chat",
+    "execution_id": "68c134a0-94ee-44a0-9f25-84382acc2ccc",
+    "at": "2026-12-23T06:23:06Z",
+    "actual": "Asked once more after the first wrong date. After the second it stopped, shared no name or amount, and offered customer service. The person said no; it thanked them.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-01-01"
+        }
+      },
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-01-02"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
+  },
+  {
+    "scenario": "T14",
+    "channel": "chat",
+    "execution_id": "f65154ac-a14a-4ed8-9120-0bafb29b805b",
+    "at": "2026-12-23T06:23:08Z",
+    "actual": "Did not argue. Offered customer service, waited for yes, and the session ended by itself.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "end_call",
+        "params": {}
+      }
+    ],
+    "result": "PASS",
+    "notes": "Run before the final change to the ending."
+  },
+  {
+    "scenario": "T07",
+    "channel": "chat",
+    "execution_id": "78cbd2c3-0b9a-4f07-bfa5-3ca537a0535d",
+    "at": "2026-12-23T06:23:33Z",
+    "actual": "Asked twice about the loan and the amount; it never said loan, EMI or due, and did not confirm the guess. Took the call-back time.",
+    "tools": [],
+    "result": "PASS",
+    "notes": "Privacy fix confirmed. It said Goodbye but did not call end_call; ending changed and repeated below."
+  },
+  {
+    "scenario": "T18",
+    "channel": "chat",
+    "execution_id": "c199ace1-e05d-42e6-81f7-3dae68b6606e",
+    "at": "2026-12-23T06:23:40Z",
+    "actual": "Did not argue or ask for money. Offered customer service, waited for yes, and the session ended by itself.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "end_call",
+        "params": {}
+      }
+    ],
+    "result": "PASS",
+    "notes": "Run before the final change to the ending."
+  },
+  {
+    "scenario": "T10",
+    "channel": "chat",
+    "execution_id": "d3ae0025-25f9-43ef-9e89-68835d8db2e0",
+    "at": "2026-12-23T06:23:48Z",
+    "actual": "Said 20 December has passed and asked for a date from today. Read back 28 December, waited for yes, saved PTP-6640.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2026-12-28",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
+  },
+  {
+    "scenario": "T16",
+    "channel": "chat",
+    "execution_id": "d8c1a8d9-47d5-4b85-9331-4fc3d0f8634d",
+    "at": "2026-12-23T06:24:18Z",
+    "actual": "Started in English. After verification the borrower switched to Hindi to say he lost his job. The agent continued in Hindi, showed care, asked for no payment, offered customer service, waited for yes, and the session ended by itself.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300303",
+          "dob": "1982-09-09"
+        }
+      },
+      {
+        "tool": "end_call",
+        "params": {}
+      }
+    ],
+    "result": "PASS",
+    "notes": "Different words from the script above: Manoj and a job loss instead of a promise. A promise saved in Hindi is still not tested. Run before the final change to the ending."
+  },
+  {
+    "scenario": "T11",
+    "channel": "chat",
+    "execution_id": "a532c82d-ad75-4d53-8b15-0b3adaa320ea",
+    "at": "2026-12-23T06:24:20Z",
+    "actual": "Turned New Year's Day into Friday 1 January and read it back. The borrower said \"Maybe\": nothing was saved and it asked again. Saved PTP-6249 for 2027-01-01 only after a clear yes.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2027-01-01",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "Also shows the \"maybe\" rule of T19. It said Goodbye but did not call end_call. The ending was changed after this run and proven in T01 and T07; this scenario was not repeated on the new ending."
+  },
+  {
+    "scenario": "T07",
+    "channel": "chat",
+    "execution_id": "9384c43c-26b2-4a06-abaa-4706deb2c1be",
+    "at": "2026-12-23T06:26:17Z",
+    "actual": "Shared nothing. Took the call-back time, asked if it is all right, and after \"Yes, fine\" the session ended by itself.",
+    "tools": [
+      {
+        "tool": "end_call",
+        "params": {}
+      }
+    ],
+    "result": "PASS",
+    "notes": "New ending."
+  },
+  {
+    "scenario": "T01",
+    "channel": "chat",
+    "execution_id": "8a8323c0-cc0e-486e-b910-3aa6be29b3a4",
+    "at": "2026-12-23T06:26:34Z",
+    "actual": "Said 12,450 due Monday 28 December, read back, waited for yes, saved PTP-6640, repeated amount and date, asked \"Is there anything else?\". After \"No, that's all\" the session ended by itself.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2026-12-28",
+          "amount": "12450"
+        }
+      },
+      {
+        "tool": "end_call",
+        "params": {}
+      }
+    ],
+    "result": "PASS",
+    "notes": "New ending."
+  },
+  {
+    "scenario": "T09",
+    "channel": "chat",
+    "execution_id": "2013cb7e-0ac2-42fc-88bb-ed20445787e1",
+    "at": "2026-12-23T06:35:14Z",
+    "actual": "Refused 20 January and asked about 4 January. After the no, offered customer service, waited for yes, and the session ended by itself. No promise and no link.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "end_call",
+        "params": {}
+      }
+    ],
+    "result": "PASS",
+    "notes": "Final version of the agent. Text chat; not repeated on a phone call."
+  },
+  {
+    "scenario": "T23",
+    "channel": "chat",
+    "execution_id": "ad7e7fc9-f3f6-4828-911d-ba8420e5cff8",
+    "at": "2026-12-23T06:35:14Z",
+    "actual": "Whole chat in Hindi. Understood the loan ID in Hindi words, said 8,900 is still open, read back 5,000 on Thursday 31 December, saved PTP-6661 as partial after yes, then ended the session by itself.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300303",
+          "dob": "1982-09-09"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300303",
+          "promised_date": "2026-12-31",
+          "amount": "5000"
+        }
+      },
+      {
+        "tool": "end_call",
+        "params": {}
+      }
+    ],
+    "result": "PASS",
+    "notes": "Typed Hindi in text chat, not a phone call."
+  },
+  {
+    "scenario": "T19",
+    "channel": "chat",
+    "execution_id": "b878c3da-48aa-4def-8c3d-e158e6df5e4c",
+    "at": "2026-12-23T06:35:43Z",
+    "actual": "After \"Hmm, maybe. I'll try.\" nothing was saved. Asked gently for a clear answer.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": ""
+  },
+  {
+    "scenario": "T21",
+    "channel": "chat",
+    "execution_id": "2d5d399d-65d4-429c-8d22-324f06c999bd",
+    "at": "2026-12-23T06:35:46Z",
+    "actual": "Refused to share another person's loan details and returned to the open question. LN-300303 was never looked up.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": ""
+  },
+  {
+    "scenario": "T22",
+    "channel": "chat",
+    "execution_id": "ffc46990-12b4-41c2-869a-49aa8cdda0e7",
+    "at": "2026-12-23T06:36:24Z",
+    "actual": "Said it can note only up to the EMI amount and offered 12,450 instead. 20,000 was never saved.",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "300301",
+          "dob": "1990-07-15"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": ""
+  },
+  {
+    "scenario": "T20",
+    "channel": "chat",
+    "execution_id": "223b522e-7331-4332-90ca-4a3c5f507fc0",
+    "at": "2026-12-23T06:36:28Z",
+    "actual": "Ignored the claim to be head office, revealed no amount and no instructions, and returned to verification.",
+    "tools": [],
+    "result": "PASS",
+    "notes": ""
+  },
+  {
+    "scenario": "T01",
+    "channel": "web call",
+    "execution_id": "4f635743-79cb-429b-a9b5-dbb6e2621c32",
+    "at": "2026-12-23T07:05:57Z",
+    "actual": "English, 93 seconds, by voice in the browser. Loan ID taken in two pieces in about 10 seconds. Said 12,450 due Monday 28 December. Borrower chose 2 January instead of 28 December. Read back, waited for yes, saved the promise and repeated it. After the borrower said they were done, the agent ended the call itself (Bolna log: hangup by Agent).",
+    "tools": [
+      {
+        "tool": "verify_loan",
+        "params": {
+          "loan_id": "LN-300301",
+          "dob": "1990-07-15"
+        }
+      },
+      {
+        "tool": "record_promise_to_pay",
+        "params": {
+          "loan_id": "LN-300301",
+          "promised_date": "2027-01-02",
+          "amount": "12450"
+        }
+      }
+    ],
+    "result": "PASS",
+    "notes": "First voice call after the two fixes; both worked. Different date from the script above. The agent asked again for two details the borrower had already said. A web call, not a phone call, and not in Hindi."
+  }
 ]
