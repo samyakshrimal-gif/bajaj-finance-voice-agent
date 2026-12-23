@@ -1,0 +1,36 @@
+{
+  "name": "verify_loan",
+  "description": "Checks a loan ID and date of birth that the person has already said. Do not call it when the person only says yes, hello or that they are the borrower: first ask for the loan ID, then for the date of birth. Call it once both have been said on this call. Never send an empty or guessed value. It verifies the borrower and returns the EMI amount, due date and status. If verified is false, ask for the date of birth once more and call it again; after a second false, stop and offer a person. Never say the name, amount or any loan detail before verified is true. If the loan is not found, ask for the loan ID again slowly. If it fails for any other reason, say: \"I'm sorry, I'm unable to access the loan details right now. I don't want to give you incorrect information. Would you like me to connect you with a customer support representative?\"",
+  "pre_call_message": {
+    "en": "Thank you. One moment while I check your loan.",
+    "hi": "धन्यवाद। एक क्षण दीजिए, मैं आपका लोन देख रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "loan_id": {
+        "type": "string",
+        "description": "Loan ID in the format LN-300301. If the person says only the digits, send the digits. Must be what the person said on this call, never empty."
+      },
+      "dob": {
+        "type": "string",
+        "description": "Borrower's date of birth in YYYY-MM-DD format, for example 1990-07-15. Must be what the person said on this call, never empty."
+      }
+    },
+    "required": [
+      "loan_id",
+      "dob"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "loan_id": "%(loan_id)s",
+      "dob": "%(dob)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/loans",
+    "api_token": "Bearer ${MESA_API_TOKEN}",
+    "headers": {}
+  }
+}

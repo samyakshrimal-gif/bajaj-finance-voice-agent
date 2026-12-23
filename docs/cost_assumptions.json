@@ -1,0 +1,17 @@
+{
+  "usd_inr": { "value": 92.82, "source": "open.er-api.com, 23 Dec 2026", "type": "sourced" },
+  "ai_usd_per_min_voice": { "value": 0.035, "source": "Bolna docs, Standard rate: STT + LLM + TTS bundled. The dashboard shows $0.06 a minute in total for this agent", "type": "sourced" },
+  "ai_usd_per_min_phone": { "value": 0.005, "source": "Bolna docs, calls in India on Bolna numbers", "type": "sourced" },
+  "ai_usd_per_min_platform": { "value": 0.02, "source": "Bolna docs", "type": "sourced" },
+  "pulse_seconds": { "value": 30, "source": "Bolna docs, example pulse", "type": "sourced" },
+  "call_seconds": { "value": 120, "source": "Replace with the average from Call History", "type": "estimate" },
+  "transfer_rate": { "value": 0.2, "source": "Share of calls that still need a person", "type": "estimate" },
+  "salary_inr_month": { "value": 23937, "source": "Jooble, collection executive, India (from a search result; page could not be opened to confirm)", "type": "sourced" },
+  "overhead_multiplier": { "value": 1.5, "source": "PF, seat, supervisor, software, attrition", "type": "estimate" },
+  "working_days": { "value": 22, "source": "Standard month", "type": "estimate" },
+  "attempts_per_day": { "value": 100, "source": "Middle of 80-120 per shift, Outsource Accelerator glossary", "type": "sourced" },
+  "connect_rate": { "value": 0.5, "source": "Half of dialled calls are answered", "type": "estimate" },
+  "monthly_answered_calls": { "value": 100000, "source": "Illustrative volume, not a Bajaj Finance figure", "type": "estimate" },
+  "setup_inr": { "value": 300000, "source": "Integration, testing, security review", "type": "estimate" },
+  "run_inr_month": { "value": 50000, "source": "Monitoring and prompt upkeep", "type": "estimate" }
+}

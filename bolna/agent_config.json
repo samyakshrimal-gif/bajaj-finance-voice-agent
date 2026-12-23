@@ -1,0 +1,142 @@
+{
+  "agent_name": "EMI Reminder - Asha (Mesa case study)",
+  "agent_type": "other",
+  "agent_welcome_message": "Hello, this is Asha, an A I assistant calling from Bajaj Finance with a reminder. This call is recorded. Am I speaking with the borrower?",
+  "calling_guardrails": {
+    "call_start_hour": 8,
+    "call_end_hour": 19
+  },
+  "tasks": [
+    {
+      "task_type": "conversation",
+      "toolchain": {
+        "execution": "parallel",
+        "pipelines": [
+          [
+            "transcriber",
+            "llm",
+            "synthesizer"
+          ]
+        ]
+      },
+      "tools_config": {
+        "llm_agent": {
+          "agent_type": "simple_llm_agent",
+          "agent_flow_type": "streaming",
+          "llm_config": {
+            "provider": "openai",
+            "model": "gpt-5.6-luna",
+            "max_tokens": 200,
+            "temperature": 1,
+            "reasoning_effort": "none",
+            "verbosity": "low",
+            "fallbacks": [
+              {
+                "provider": "azure",
+                "model": "azure/gpt-5.4-mini",
+                "reasoning_effort": "none",
+                "verbosity": "low"
+              }
+            ]
+          }
+        },
+        "transcriber": {
+          "provider": "sarvam",
+          "model": "saaras:v4",
+          "language": "en",
+          "stream": true,
+          "endpointing": 700,
+          "keywords": "Bajaj Finance, EMI, loan ID, LN, borrower, payment link, date of birth, Sanjay Kulkarni, Rekha Menon, Manoj Tiwari, New Year's Day, zero, one, two, three, four, five, six, seven, eight, nine, double zero, तीन, शून्य, ज़ीरो, एक",
+          "context": "Outbound EMI reminder call in India. The borrower reads out a six-digit loan ID one digit at a time, such as three zero zero three zero one, sometimes with the letters L N first. They also say a date of birth, a payment date in December or January, and an amount in rupees. They may speak English, Hindi or a mix.",
+          "fallbacks": [
+            {
+              "provider": "deepgram",
+              "model": "nova-3"
+            }
+          ]
+        },
+        "synthesizer": {
+          "provider": "sarvam",
+          "provider_config": {
+            "voice": "Ritu",
+            "voice_id": "ritu",
+            "model": "bulbul:v3",
+            "language": "en",
+            "speed": 1.0
+          },
+          "stream": true,
+          "buffer_size": 150,
+          "audio_format": "wav"
+        },
+        "multilingual_config": {
+          "enabled": true,
+          "active_language": "en",
+          "language_switch_trigger": "requested_or_auto_detected",
+          "languages": {
+            "en": {
+              "transcriber": {
+                "language": "en"
+              },
+              "synthesizer": {
+                "provider": "sarvam",
+                "provider_config": {
+                  "voice": "Ritu",
+                  "voice_id": "ritu",
+                  "model": "bulbul:v3",
+                  "language": "en",
+                  "speed": 1.0
+                }
+              },
+              "agent_name": "Asha"
+            },
+            "hi": {
+              "transcriber": {
+                "language": "hi"
+              },
+              "synthesizer": {
+                "provider": "sarvam",
+                "provider_config": {
+                  "voice": "Ritu",
+                  "voice_id": "ritu",
+                  "model": "bulbul:v3",
+                  "language": "hi",
+                  "speed": 1.0
+                }
+              },
+              "agent_name": "आशा",
+              "handoff_message": "जी, हम हिंदी में बात करते हैं।",
+              "welcome_message": "नमस्ते, मैं आशा बोल रही हूँ, बजाज फाइनेंस की ए आई असिस्टेंट। यह एक रिमाइंडर कॉल है और रिकॉर्ड हो रही है। क्या मैं लोन लेने वाले व्यक्ति से बात कर रही हूँ?"
+            }
+          }
+        },
+        "input": {
+          "provider": "plivo",
+          "format": "wav"
+        },
+        "output": {
+          "provider": "plivo",
+          "format": "wav"
+        }
+      },
+      "task_config": {
+        "hangup_after_silence": 15,
+        "hangup_after_LLMCall": true,
+        "call_terminate": 420,
+        "number_of_words_for_interruption": 2,
+        "check_if_user_online": true,
+        "trigger_user_online_message_after": 8,
+        "voicemail": true,
+        "noise_cancellation_level": 80,
+        "call_hangup_message": {
+          "en": "Thank you. This call will now end. Goodbye.",
+          "hi": "धन्यवाद। अब यह कॉल समाप्त होगी। नमस्ते।"
+        },
+        "interruptible_hangup_message": false,
+        "check_user_online_message": {
+          "en": "Hello, are you still there?",
+          "hi": "हैलो, क्या आप लाइन पर हैं?"
+        }
+      }
+    }
+  ]
+}

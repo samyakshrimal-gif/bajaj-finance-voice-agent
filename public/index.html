@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>EMI reminder voice agent: student demo</title>
+<style>
+  :root { color-scheme: light; --ink: #17212b; --muted: #55626f; --line: #dde3e8; --accent: #0b5c6b; }
+  body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: #f7f9fa; }
+  main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+  .notice { border: 1px solid #e3c26b; background: #fff8e4; padding: 12px 16px; border-radius: 8px; }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 28px 0 8px; }
+  h2 { font-size: 1.1rem; margin: 32px 0 8px; }
+  p { margin: 8px 0; } .muted { color: var(--muted); }
+  .call { margin: 24px 0; min-height: 180px; display: flex; justify-content: center; }
+  .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+  <p class="notice"><strong>Student project with mock data.</strong> Made for a Mesa School case study. Not affiliated with or endorsed by Bajaj Finance. Do not enter real loan or personal details.</p>
+  <h1>EMI reminder voice agent</h1>
+  <p>Asha is an AI agent. She checks who you are, tells you what is due, then notes a payment date or creates a mock payment link. Speak English or Hindi.</p>
+  <div class="call">
+    <!-- This public key is meant to be in the page. It only starts calls, only from this address, within low daily limits. -->
+    <bolna-widget agent-id="eb7349bb-f5e3-48a1-9f33-0ef771ddfae7" public-key="pk_bbce437f07cec9464bf0e1082da65fef" variant="card" heading="Start the call" subheading="English or Hindi" color="#0b5c6b"></bolna-widget>
+  </div>
+  <p>For Hindi, say "हिंदी में बात कीजिए" when the call starts. A call can last up to four minutes, and the number of calls per day is limited.</p>
+  <p class="muted">Your browser will ask for the microphone. Calls are recorded for grading. If you ask for a person, the assistant notes it for customer service and ends the call.</p>
+  <h2>Test borrowers</h2>
+  <div class="scroll"><table>
+    <tr><th>Loan ID</th><th>Play the role of</th><th>Date of birth</th><th>Case</th></tr>
+    <tr><td>LN-300301</td><td>Sanjay Kulkarni</td><td>15 July 1990</td><td>EMI due</td></tr>
+    <tr><td>LN-300302</td><td>Rekha Menon</td><td>27 February 1986</td><td>Already paid</td></tr>
+    <tr><td>LN-300303</td><td>Manoj Tiwari</td><td>9 September 1982</td><td>Overdue</td></tr>
+  </table></div>
+</main>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+</body>
+</html>

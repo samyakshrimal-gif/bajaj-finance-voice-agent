@@ -1,0 +1,18 @@
+flowchart TD
+  C([Borrower: phone or web call]) <--> B[Bolna voice agent]
+  subgraph Bolna
+    B --> STT[Speech-to-text<br/>Sarvam saaras:v4<br/>backup Deepgram nova-3]
+    STT --> LLM[LLM<br/>GPT-5.6 Luna<br/>backup Azure GPT-5.4 mini]
+    P[System prompt<br/>state and business rules] --> LLM
+    LLM --> TTS[Text-to-speech<br/>Sarvam bulbul:v3, Ritu]
+    TTS --> B
+  end
+  LLM -- verify_loan GET --> API[(Mesa Sandbox API)]
+  LLM -- record_promise_to_pay POST --> API
+  LLM -- send_payment_link POST --> API
+  API -- JSON result --> LLM
+  LLM -- borrower agrees --> H([Customer service hand-over<br/>call ends, no live transfer])
+  B -. call completed webhook .-> W[Vercel function<br/>api/bolna-webhook.js]
+  W -- reads real tool results --> B
+  W -- Telegram Bot API --> T([Collections team chat])
+  B -. Call History .-> L[Latency report and test log]

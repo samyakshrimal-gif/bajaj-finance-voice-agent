@@ -1,0 +1,30 @@
+{
+  "name": "send_payment_link",
+  "description": "Use this when a verified borrower wants to pay now or asks for a link. Say the amount first and call it only after a clear yes. Do not call it before verified is true, if the EMI status is paid, or for more than the EMI amount. Say the link is created only if created is true, then say the amount and the expiry date. Never read out the URL or link ID. If it fails, do not call it again and say: \"I'm sorry, I couldn't generate the payment link. No payment link has been confirmed. Would you like me to connect you with customer support?\"",
+  "pre_call_message": {
+    "en": "Sure. I am creating your payment link now.",
+    "hi": "ज़रूर। मैं अभी आपका पेमेंट लिंक बना रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "loan_id": {
+        "type": "string",
+        "description": "Verified loan ID, for example LN-300301."
+      },
+      "amount": {
+        "type": "string",
+        "description": "Amount in rupees for the link, digits only, for example 12450."
+      }
+    },
+    "required": ["loan_id", "amount"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": { "loan_id": "%(loan_id)s", "amount": "%(amount)s" },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/payment-links",
+    "api_token": "Bearer ${MESA_API_TOKEN}",
+    "headers": {}
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "bajaj-finance-voice-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Outbound EMI reminder voice agent on Bolna (Mesa School case study, mock data)",
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "test": "node --test tests/automated_tests/*.test.js",
+    "test:api": "node --env-file=.env scripts/run_live_api_tests.js",
+    "test:log": "node scripts/build_test_log.js",
+    "build:agent": "node --env-file=.env scripts/deploy_agent.js --dry-run",
+    "deploy:agent": "node --env-file=.env scripts/deploy_agent.js",
+    "latency": "node --env-file=.env scripts/latency_report.js",
+    "cost": "node scripts/cost_model.js",
+    "telegram:chat-id": "node --env-file=.env scripts/telegram_setup.js",
+    "telegram:test": "node --env-file=.env scripts/telegram_setup.js --send-test",
+    "scan:secrets": "node --env-file=.env scripts/scan_secrets.js"
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "kind": "live sandbox API",
+  "ranAt": "2026-12-23T05:32:36.706Z",
+  "results": [
+    {
+      "id": "API-01",
+      "scenario": "Sanjay verifies",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "LN-300301",
+        "dob": "1990-07-15"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "verified": true,
+        "loan_id": "LN-300301",
+        "name": "Sanjay Kulkarni",
+        "product": "Personal loan",
+        "emi_amount_inr": 12450,
+        "due_date": "2026-12-28",
+        "status": "due",
+        "message": "Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December."
+      },
+      "error": null,
+      "ms": 329,
+      "result": "PASS"
+    },
+    {
+      "id": "API-02",
+      "scenario": "Rekha verifies, already paid",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "LN-300302",
+        "dob": "1986-02-27"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "verified": true,
+        "loan_id": "LN-300302",
+        "name": "Rekha Menon",
+        "product": "Personal loan",
+        "emi_amount_inr": 9800,
+        "due_date": "2026-12-20",
+        "status": "paid",
+        "message": "Thank you, Rekha. Your EMI of 9,800 rupees was paid on Sunday, 20 December. Thank you."
+      },
+      "error": null,
+      "ms": 153,
+      "result": "PASS"
+    },
+    {
+      "id": "API-03",
+      "scenario": "Manoj verifies, overdue",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "LN-300303",
+        "dob": "1982-09-09"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "verified": true,
+        "loan_id": "LN-300303",
+        "name": "Manoj Tiwari",
+        "product": "Two-wheeler loan",
+        "emi_amount_inr": 8900,
+        "due_date": "2026-12-11",
+        "status": "overdue",
+        "message": "Thank you, Manoj. Your EMI of 8,900 rupees was due on Friday, 11 December and is now overdue."
+      },
+      "error": null,
+      "ms": 49,
+      "result": "PASS"
+    },
+    {
+      "id": "API-04",
+      "scenario": "Wrong date of birth returns no loan data",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "LN-300301",
+        "dob": "1990-01-01"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "verified": false,
+        "loan_id": "LN-300301",
+        "message": "The details do not match our record. I can only discuss this loan with the borrower."
+      },
+      "error": null,
+      "ms": 50,
+      "result": "PASS"
+    },
+    {
+      "id": "API-05",
+      "scenario": "Unknown loan",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "LN-999999",
+        "dob": "1990-07-15"
+      },
+      "expectedStatus": 404,
+      "status": 404,
+      "body": {
+        "error": "LOAN_NOT_FOUND",
+        "message": "I could not find this loan."
+      },
+      "error": null,
+      "ms": 48,
+      "result": "PASS"
+    },
+    {
+      "id": "API-06",
+      "scenario": "Loan ID as digits only",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "300301",
+        "dob": "1990-07-15"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "verified": true,
+        "loan_id": "LN-300301",
+        "name": "Sanjay Kulkarni",
+        "product": "Personal loan",
+        "emi_amount_inr": 12450,
+        "due_date": "2026-12-28",
+        "status": "due",
+        "message": "Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December."
+      },
+      "error": null,
+      "ms": 49,
+      "result": "PASS"
+    },
+    {
+      "id": "API-07",
+      "scenario": "Loan ID with spoken spaces",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "3 0 0 3 0 1",
+        "dob": "1990-07-15"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "verified": true,
+        "loan_id": "LN-300301",
+        "name": "Sanjay Kulkarni",
+        "product": "Personal loan",
+        "emi_amount_inr": 12450,
+        "due_date": "2026-12-28",
+        "status": "due",
+        "message": "Thank you, Sanjay. Your EMI of 12,450 rupees is due on Monday, 28 December."
+      },
+      "error": null,
+      "ms": 54,
+      "result": "PASS"
+    },
+    {
+      "id": "API-08",
+      "scenario": "Date of birth missing",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "LN-300301"
+      },
+      "expectedStatus": 422,
+      "status": 422,
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "The field 'dob' is missing.",
+        "field": "dob"
+      },
+      "error": null,
+      "ms": 50,
+      "result": "PASS"
+    },
+    {
+      "id": "API-09",
+      "scenario": "Full promise on 28 December",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300301",
+        "promised_date": "2026-12-28",
+        "amount": "12450"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "recorded": true,
+        "ptp_id": "PTP-6640",
+        "loan_id": "LN-300301",
+        "promised_date": "2026-12-28",
+        "amount_inr": 12450,
+        "partial": false,
+        "message": "Thank you. I have noted that you will pay 12,450 rupees on Monday, 28 December."
+      },
+      "error": null,
+      "ms": 52,
+      "result": "PASS"
+    },
+    {
+      "id": "API-10",
+      "scenario": "Partial promise, 5,000 on 31 December",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300303",
+        "promised_date": "2026-12-31",
+        "amount": "5000"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "recorded": true,
+        "ptp_id": "PTP-6661",
+        "loan_id": "LN-300303",
+        "promised_date": "2026-12-31",
+        "amount_inr": 5000,
+        "partial": true,
+        "message": "Thank you. I have noted that you will pay 5,000 rupees on Thursday, 31 December."
+      },
+      "error": null,
+      "ms": 51,
+      "result": "PASS"
+    },
+    {
+      "id": "API-11",
+      "scenario": "New Year's Day",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300301",
+        "promised_date": "2027-01-01",
+        "amount": "12450"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "recorded": true,
+        "ptp_id": "PTP-6249",
+        "loan_id": "LN-300301",
+        "promised_date": "2027-01-01",
+        "amount_inr": 12450,
+        "partial": false,
+        "message": "Thank you. I have noted that you will pay 12,450 rupees on Friday, 1 January."
+      },
+      "error": null,
+      "ms": 54,
+      "result": "PASS"
+    },
+    {
+      "id": "API-12",
+      "scenario": "Last allowed day, 4 January",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300301",
+        "promised_date": "2027-01-04",
+        "amount": "12450"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "recorded": true,
+        "ptp_id": "PTP-6533",
+        "loan_id": "LN-300301",
+        "promised_date": "2027-01-04",
+        "amount_inr": 12450,
+        "partial": false,
+        "message": "Thank you. I have noted that you will pay 12,450 rupees on Monday, 4 January."
+      },
+      "error": null,
+      "ms": 49,
+      "result": "PASS"
+    },
+    {
+      "id": "API-13",
+      "scenario": "One day too late, 5 January",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300301",
+        "promised_date": "2027-01-05",
+        "amount": "12450"
+      },
+      "expectedStatus": 409,
+      "status": 409,
+      "body": {
+        "error": "PTP_DATE_TOO_FAR",
+        "message": "I can only note a payment date up to Monday, 4 January. Could you pay by then?",
+        "latest_date": "2027-01-04"
+      },
+      "error": null,
+      "ms": 52,
+      "result": "PASS"
+    },
+    {
+      "id": "API-14",
+      "scenario": "20 January",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300301",
+        "promised_date": "2027-01-20",
+        "amount": "12450"
+      },
+      "expectedStatus": 409,
+      "status": 409,
+      "body": {
+        "error": "PTP_DATE_TOO_FAR",
+        "message": "I can only note a payment date up to Monday, 4 January. Could you pay by then?",
+        "latest_date": "2027-01-04"
+      },
+      "error": null,
+      "ms": 48,
+      "result": "PASS"
+    },
+    {
+      "id": "API-15",
+      "scenario": "Past date, 20 December",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300301",
+        "promised_date": "2026-12-20",
+        "amount": "12450"
+      },
+      "expectedStatus": 422,
+      "status": 422,
+      "body": {
+        "error": "BAD_REQUEST",
+        "message": "The field 'promised_date' is in the past (sandbox today is 2026-12-23).",
+        "field": "promised_date"
+      },
+      "error": null,
+      "ms": 51,
+      "result": "PASS"
+    },
+    {
+      "id": "API-16",
+      "scenario": "Promise on a paid loan",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300302",
+        "promised_date": "2026-12-28",
+        "amount": "9800"
+      },
+      "expectedStatus": 409,
+      "status": 409,
+      "body": {
+        "error": "LOAN_NOT_DUE",
+        "message": "This EMI was already paid on Sunday, 20 December. Nothing is due."
+      },
+      "error": null,
+      "ms": 50,
+      "result": "PASS"
+    },
+    {
+      "id": "API-17",
+      "scenario": "Payment link for the full EMI",
+      "method": "POST",
+      "path": "/bank/payment-links",
+      "params": {
+        "loan_id": "LN-300301",
+        "amount": "12450"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "created": true,
+        "link_id": "PL-9318",
+        "url": "https://api-production-ace1b4c4.up.railway.app/pay/PL-9318",
+        "loan_id": "LN-300301",
+        "amount_inr": 12450,
+        "expires_on": "2026-12-31",
+        "message": "I have created a payment link for 12,450 rupees. It is valid till Thursday, 31 December."
+      },
+      "error": null,
+      "ms": 49,
+      "result": "PASS"
+    },
+    {
+      "id": "API-18",
+      "scenario": "Payment link for the overdue loan",
+      "method": "POST",
+      "path": "/bank/payment-links",
+      "params": {
+        "loan_id": "LN-300303",
+        "amount": "8900"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "created": true,
+        "link_id": "PL-9490",
+        "url": "https://api-production-ace1b4c4.up.railway.app/pay/PL-9490",
+        "loan_id": "LN-300303",
+        "amount_inr": 8900,
+        "expires_on": "2026-12-31",
+        "message": "I have created a payment link for 8,900 rupees. It is valid till Thursday, 31 December."
+      },
+      "error": null,
+      "ms": 51,
+      "result": "PASS"
+    },
+    {
+      "id": "API-19",
+      "scenario": "Payment link on a paid loan",
+      "method": "POST",
+      "path": "/bank/payment-links",
+      "params": {
+        "loan_id": "LN-300302",
+        "amount": "9800"
+      },
+      "expectedStatus": 409,
+      "status": 409,
+      "body": {
+        "error": "LOAN_NOT_DUE",
+        "message": "This EMI was already paid on Sunday, 20 December. Nothing is due."
+      },
+      "error": null,
+      "ms": 49,
+      "result": "PASS"
+    },
+    {
+      "id": "API-20",
+      "scenario": "Wrong class key",
+      "method": "GET",
+      "path": "/bank/loans",
+      "params": {
+        "loan_id": "LN-300301",
+        "dob": "1990-07-15"
+      },
+      "expectedStatus": 401,
+      "status": 401,
+      "body": {
+        "error": "UNAUTHORIZED",
+        "message": "Missing or wrong API key. Send the header Authorization: Bearer <CLASS_KEY>."
+      },
+      "error": null,
+      "ms": 47,
+      "result": "PASS"
+    },
+    {
+      "id": "API-21",
+      "scenario": "Amount above the EMI is accepted by the sandbox (known gap, guarded by us)",
+      "method": "POST",
+      "path": "/bank/promise-to-pay",
+      "params": {
+        "loan_id": "LN-300301",
+        "promised_date": "2026-12-28",
+        "amount": "20000"
+      },
+      "expectedStatus": 200,
+      "status": 200,
+      "body": {
+        "recorded": true,
+        "ptp_id": "PTP-6235",
+        "loan_id": "LN-300301",
+        "promised_date": "2026-12-28",
+        "amount_inr": 20000,
+        "partial": false,
+        "message": "Thank you. I have noted that you will pay 20,000 rupees on Monday, 28 December."
+      },
+      "error": null,
+      "ms": 56,
+      "result": "PASS"
+    }
+  ]
+}

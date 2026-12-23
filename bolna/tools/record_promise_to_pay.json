@@ -1,0 +1,38 @@
+{
+  "name": "record_promise_to_pay",
+  "description": "Use this when a verified borrower agrees to pay on a later date. The date must be from today to 2027-01-04. First read the exact amount and date back. Call it only after the borrower says a clear yes to that read-back; maybe, I will try, or silence is not a yes. If they change the date or amount, read back again and wait for a new yes. Do not call it before verified is true, if the EMI status is paid, or for more than the EMI amount. Only if recorded is true, tell the borrower the amount and date that were noted. If the date is refused, ask for another date. If it fails for any other reason, do not call it again and say: \"I'm sorry, I couldn't record that payment commitment. I haven't saved it. Let me connect you with our support team for assistance.\"",
+  "pre_call_message": {
+    "en": "Thank you. I am noting your payment date now.",
+    "hi": "धन्यवाद। मैं आपकी भुगतान की तारीख नोट कर रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "loan_id": {
+        "type": "string",
+        "description": "Verified loan ID, for example LN-300301."
+      },
+      "promised_date": {
+        "type": "string",
+        "description": "Date the borrower will pay, in YYYY-MM-DD format, for example 2026-12-28."
+      },
+      "amount": {
+        "type": "string",
+        "description": "Amount in rupees the borrower will pay, digits only, for example 12450."
+      }
+    },
+    "required": ["loan_id", "promised_date", "amount"]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "loan_id": "%(loan_id)s",
+      "promised_date": "%(promised_date)s",
+      "amount": "%(amount)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/bank/promise-to-pay",
+    "api_token": "Bearer ${MESA_API_TOKEN}",
+    "headers": {}
+  }
+}

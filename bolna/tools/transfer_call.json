@@ -1,0 +1,22 @@
+{
+  "name": "transfer_call",
+  "key": "transfer_call",
+  "description": "Use this at once when the borrower asks for a person, says they never took this loan, disputes a detail, says they already paid although the status is due or overdue, mentions job loss, illness, a death or money trouble, is upset, or accepts your offer of a person after a tool failed. Say one caring sentence first. Do not use it when someone other than the borrower only gives a call-back time.",
+  "pre_call_message": {
+    "en": "Please stay on the line. I am connecting you with a customer support representative now.",
+    "hi": "कृपया लाइन पर बने रहिए। मैं आपको हमारे प्रतिनिधि से जोड़ रही हूँ।"
+  },
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "call_sid": { "type": "string", "description": "unique call id" }
+    },
+    "required": ["call_sid"]
+  },
+  "value": {
+    "method": "POST",
+    "url": null,
+    "api_token": null,
+    "param": "{\"call_transfer_number\": \"${TRANSFER_PHONE_NUMBER}\", \"call_sid\": \"%(call_sid)s\"}"
+  }
+}
